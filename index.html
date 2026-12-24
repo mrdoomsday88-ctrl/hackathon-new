@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06172e">
+  <title>PAANI ALERT | Karachi Water Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#home" class="brand" data-page="home">
+    <span class="water-logo" aria-hidden="true">
+      <span class="logo-wave wave-one"></span>
+      <span class="logo-wave wave-two"></span>
+      <span class="logo-wave wave-three"></span>
+    </span>
+    <span class="brand-text">
+      <strong>PAANI ALERT</strong>
+      <small>KARACHI • PAKISTAN</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" class="nav-link active" data-page="home">Home</a>
+    <a href="#availability" class="nav-link" data-page="availability">Availability</a>
+    <a href="#report" class="nav-link" data-page="report">Report Problem</a>
+    <a href="#reports" class="nav-link" data-page="reports">Reports</a>
+    <a href="#tanker" class="nav-link" data-page="tanker">Water Tanker</a>
+    <a href="#challenge" class="nav-link" data-page="challenge">Water Challenge</a>
+    <a href="#tips" class="nav-link" data-page="tips">Water Tips</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="page-section active" id="home">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SMART WATER MANAGEMENT FOR KARACHI</span>
+        <h1>Every Drop<br><span>Deserves Attention.</span></h1>
+        <p>Report water problems, check area availability, request tankers, and help build a water-conscious Karachi.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-go="report">Report a Problem</button>
+          <button class="btn btn-outline" data-go="availability">Check Availability</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-water-circle">
+          <span class="hero-wave">〰</span>
+          <strong>Save Water</strong>
+          <small>Secure Tomorrow</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-icon cyan">▤</span>
+        <div><p>Total Reports</p><h2 id="totalReports">0</h2></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon orange">◷</span>
+        <div><p>Pending Reports</p><h2 id="pendingReports">0</h2></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon green">✓</span>
+        <div><p>Resolved Reports</p><h2 id="resolvedReports">0</h2></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon purple">♧</span>
+        <div><p>Tanker Requests</p><h2 id="tankerRequests">0</h2></div>
+      </article>
+    </div>
+
+    <div class="welcome-panel">
+      <div>
+        <span class="eyebrow">YOUR COMMUNITY MATTERS</span>
+        <h2>Let's make every drop count.</h2>
+        <p>Small actions and timely reporting can make a big difference.</p>
+      </div>
+      <button class="btn btn-primary" data-go="challenge">Join Water Challenge</button>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <section class="page-section" id="availability">
+    <div class="section-heading">
+      <span class="eyebrow">KARACHI WATER UPDATES</span>
+      <h1>Area <span>Availability</span></h1>
+      <p>Check the sample water supply schedule for your area.</p>
+    </div>
+
+    <div class="content-card availability-card">
+      <label for="availabilityArea">Select your area</label>
+      <div class="inline-form">
+        <select id="availabilityArea">
+          <option value="">Choose your Karachi area</option>
+          <option>Gulshan-e-Iqbal</option>
+          <option>North Nazimabad</option>
+          <option>Clifton</option>
+          <option>Defence</option>
+          <option>Korangi</option>
+          <option>Malir</option>
+          <option>Landhi</option>
+          <option>Orangi Town</option>
+          <option>Federal B Area</option>
+          <option>Saddar</option>
+          <option>Lyari</option>
+          <option>Surjani Town</option>
+        </select>
+        <button class="btn btn-primary" id="checkAvailability">Check Area</button>
+      </div>
+      <div id="availabilityResult" class="availability-result" aria-live="polite">
+        <p>Select an area to view its sample schedule.</p>
+      </div>
+      <p class="notice">ⓘ These are demonstration schedules for this project, not live or officially verified KWSB supply updates.</p>
+    </div>
+  </section>
+
+  <!-- REPORT A PROBLEM -->
+  <section class="page-section" id="report">
+    <div class="report-hero">
+      <div class="report-hero-content">
+        <span class="report-kicker">COMMUNITY WATERCARE</span>
+        <h1>See a Water Problem?<br><span>Let Us Know.</span></h1>
+        <p>Your report helps highlight leaks, shortages, and other water issues across Karachi.</p>
+        <div class="report-hero-tag">✦ Together, we can make a difference.</div>
+      </div>
+      <div class="report-hero-art" aria-hidden="true">
+        <div class="report-art-circle">
+          <span>!</span>
+        </div>
+        <div class="art-spark spark-one">✦</div>
+        <div class="art-spark spark-two">✧</div>
+        <div class="art-spark spark-three">✦</div>
+      </div>
+    </div>
+
+    <div class="report-info-grid">
+      <article class="report-info-card info-blue">
+        <span class="info-icon">💧</span>
+        <div><h3>Report Issues</h3><p>Tell us what is happening in your area.</p></div>
+      </article>
+      <article class="report-info-card info-orange">
+        <span class="info-icon">📍</span>
+        <div><h3>Choose Your Area</h3><p>Help identify where support is needed.</p></div>
+      </article>
+      <article class="report-info-card info-green">
+        <span class="info-icon">🤝</span>
+        <div><h3>Support Your Community</h3><p>Every report helps raise awareness.</p></div>
+      </article>
+    </div>
+
+    <div class="report-layout">
+      <div class="report-form-panel">
+        <div class="form-heading">
+          <div class="form-heading-icon">📝</div>
+          <div>
+            <h2>Submit a Water Report</h2>
+            <p>Complete the details below to register an issue.</p>
+          </div>
+        </div>
+
+        <form id="reportForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reporterName">Your Name</label>
+              <input type="text" id="reporterName" placeholder="Enter your name" required maxlength="60">
+            </div>
+            <div class="form-group">
+              <label for="reportArea">Your Area</label>
+              <select id="reportArea" required>
+                <option value="">Select your area</option>
+                <option>Gulshan-e-Iqbal</option>
+                <option>North Nazimabad</option>
+                <option>DHA</option>
+                <option>Clifton</option>
+                <option>Korangi</option>
+                <option>Malir</option>
+                <option>Liaquatabad</option>
+                <option>Orangi Town</option>
+                <option>Federal B Area</option>
+                <option>Landhi</option>
+                <option>Saddar</option>
+                <option>Lyari</option>
+                <option>Surjani Town</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="problemType">Type of Water Problem</label>
+            <select id="problemType" required>
+              <option value="">Choose a problem</option>
+              <option>Water Shortage</option>
+              <option>Water Leakage</option>
+              <option>Pipe Damage</option>
+              <option>Dirty Water</option>
+              <option>Low Water Pressure</option>
+              <option>Unscheduled Supply</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reportDescription">Describe the Problem</label>
+            <textarea id="reportDescription" placeholder="Explain the issue and where it is happening..." required maxlength="1000"></textarea>
+            <div class="character-hint">Please provide clear details about the issue.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reportPhoto">Attach a Photo <span class="optional-label">OPTIONAL</span></label>
+            <div class="upload-area">
+              <span class="upload-icon">📷</span>
+              <div><strong>Choose a photo</strong><p>JPG, PNG or WEBP · Maximum 5 MB</p></div>
+              <input type="file" id="reportPhoto" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+
+          <button type="submit" class="report-submit-btn">
+            <span>Submit Water Report</span><span>→</span>
+          </button>
+          <div id="reportMessage" class="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="report-side-panel">
+        <div class="side-panel-top">
+          <span class="side-panel-icon">🌊</span>
+          <h3>Why Report?</h3>
+          <p>Reporting a water issue helps your community understand local problems and encourages action.</p>
+        </div>
+        <div class="side-step"><span>01</span><div><strong>Share the issue</strong><small>Tell us what happened.</small></div></div>
+        <div class="side-step"><span>02</span><div><strong>Identify the location</strong><small>Select your Karachi area.</small></div></div>
+        <div class="side-step"><span>03</span><div><strong>Track your report</strong><small>View it in the reports section.</small></div></div>
+        <div class="side-panel-note">💙 Every drop matters. Every report counts.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="page-section" id="reports">
+    <div class="section-heading">
+      <span class="eyebrow">COMMUNITY REPORTS</span>
+      <h1>Water <span>Reports</span></h1>
+      <p>Review and track reports submitted in this browser.</p>
+    </div>
+
+    <div class="filter-panel">
+      <input type="search" id="reportSearch" placeholder="Search reports...">
+      <select id="reportStatusFilter">
+        <option value="all">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <select id="reportAreaFilter">
+        <option value="all">All areas</option>
+        <option>Gulshan-e-Iqbal</option>
+        <option>North Nazimabad</option>
+        <option>DHA</option>
+        <option>Clifton</option>
+        <option>Korangi</option>
+        <option>Malir</option>
+        <option>Liaquatabad</option>
+        <option>Orangi Town</option>
+        <option>Federal B Area</option>
+        <option>Landhi</option>
+        <option>Saddar</option>
+        <option>Lyari</option>
+        <option>Surjani Town</option>
+      </select>
+    </div>
+    <div id="reportsContainer" class="reports-grid"></div>
+  </section>
+
+  <!-- TANKER -->
+  <section class="page-section" id="tanker">
+    <div class="section-heading">
+      <span class="eyebrow">WATER DELIVERY REQUEST</span>
+      <h1>Water <span>Tanker</span></h1>
+      <p>Submit a demonstration water tanker request.</p>
+    </div>
+
+    <div class="tanker-layout">
+      <div class="content-card tanker-form-card">
+        <div class="form-heading">
+          <div class="form-heading-icon">🚚</div>
+          <div><h2>Request a Tanker</h2><p>Enter your delivery details.</p></div>
+        </div>
+        <form id="tankerForm">
+          <div class="form-group">
+            <label for="tankerName">Full Name</label>
+            <input type="text" id="tankerName" placeholder="Enter your name" required maxlength="60">
+          </div>
+          <div class="form-group">
+            <label for="tankerPhone">Phone Number</label>
+            <input type="tel" id="tankerPhone" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" maxlength="11" required>
+            <small class="field-hint">Enter an 11-digit Pakistani mobile number.</small>
+          </div>
+          <div class="form-group">
+            <label for="tankerArea">Delivery Area</label>
+            <select id="tankerArea" required>
+              <option value="">Select delivery area</option>
+              <option>Gulshan-e-Iqbal</option>
+              <option>North Nazimabad</option>
+              <option>DHA</option>
+              <option>Clifton</option>
+              <option>Korangi</option>
+              <option>Malir</option>
+              <option>Liaquatabad</option>
+              <option>Orangi Town</option>
+              <option>Federal B Area</option>
+              <option>Landhi</option>
+              <option>Saddar</option>
+              <option>Lyari</option>
+              <option>Surjani Town</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="waterQuantity">Water Quantity</label>
+            <select id="waterQuantity" required>
+              <option value="">Select quantity</option>
+              <option>1000 Gallons</option>
+              <option>2000 Gallons</option>
+              <option>3000 Gallons</option>
+              <option>5000 Gallons</option>
+            </select>
+          </div>
+          <button class="btn btn-primary full-width" type="submit">Submit Tanker Request →</button>
+          <div id="tankerMessage" class="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="tanker-info">
+        <div class="tanker-illustration">🚛</div>
+        <h2>Water Support</h2>
+        <p>Use this form to record a tanker request in the project demo.</p>
+        <div class="notice">This is a demonstration system. It does not dispatch a real tanker or contact a delivery provider.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="page-section" id="challenge">
+    <div class="section-heading">
+      <span class="eyebrow">MAKE EVERY DROP COUNT</span>
+      <h1>Water <span>Challenge</span></h1>
+      <p>Complete daily water-saving missions and earn points.</p>
+    </div>
+
+    <div class="challenge-scoreboard">
+      <div><span>⭐</span><p>Your Points</p><h2 id="challengePoints">0</h2></div>
+      <div><span>🎯</span><p>Missions Completed</p><h2 id="challengeCompleted">0</h2></div>
+      <div><span>🔥</span><p>Daily Streak</p><h2 id="challengeStreak">0</h2></div>
+    </div>
+
+    <div class="challenge-layout">
+      <div class="content-card">
+        <div class="challenge-heading">
+          <div><span class="eyebrow">TODAY'S TASKS</span><h2>Daily Missions</h2></div>
+          <span class="mission-date" id="missionDate"></span>
+        </div>
+        <div id="dailyMissions" class="missions-list"></div>
+        <div id="challengeMessage" class="form-message" aria-live="polite"></div>
+      </div>
+
+      <div class="content-card progress-card">
+        <span class="eyebrow">YOUR IMPACT</span>
+        <h2>Daily Progress</h2>
+        <div class="progress-track"><div id="dailyProgressBar" class="progress-fill"></div></div>
+        <p id="dailyProgressText">0 of 3 missions completed</p>
+        <p id="dailyProgressMessage" class="muted-text">Complete your missions to earn points.</p>
+        <div class="weekly-heading"><h3>Weekly Activity</h3><span>7 days</span></div>
+        <div id="weekDays" class="week-days"></div>
+        <p id="weeklyProgressText" class="muted-text">Keep saving water!</p>
+      </div>
+    </div>
+
+    <div class="content-card reward-section">
+      <div class="section-heading compact-heading">
+        <span class="eyebrow">REDEEM YOUR POINTS</span>
+        <h2>Reward <span>Shop</span></h2>
+        <p>Use your earned points to unlock achievement rewards.</p>
+      </div>
+      <div id="rewardShop" class="reward-grid"></div>
+      <div id="rewardMessage" class="form-message" aria-live="polite"></div>
+    </div>
+
+    <div class="content-card achievements-section">
+      <span class="eyebrow">MILESTONES</span>
+      <h2>Your Achievements</h2>
+      <div id="achievementList" class="achievement-grid"></div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="page-section" id="tips">
+    <div class="section-heading">
+      <span class="eyebrow">BE WATER WISE</span>
+      <h1>Water Saving <span>Tips</span></h1>
+      <p>Simple everyday habits can help reduce water waste.</p>
+    </div>
+    <div class="tips-grid">
+      <article class="tip-card"><span>🚰</span><h3>Turn Off the Tap</h3><p>Turn off the tap while brushing your teeth or soaping your hands.</p></article>
+      <article class="tip-card"><span>🔧</span><h3>Fix Leaks</h3><p>Repair leaking taps and pipes as soon as possible.</p></article>
+      <article class="tip-card"><span>🪣</span><h3>Use a Bucket</h3><p>Use a bucket instead of leaving a hose running.</p></article>
+      <article class="tip-card"><span>🌱</span><h3>Reuse Water</h3><p>Reuse suitable leftover water for plants and cleaning.</p></article>
+      <article class="tip-card"><span>🚿</span><h3>Take Short Showers</h3><p>Keep showers short to avoid unnecessary water use.</p></article>
+      <article class="tip-card"><span>🏠</span><h3>Check Your Tank</h3><p>Check water tanks and overflows regularly.</p></article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a href="#home" class="brand footer-brand" data-page="home">
+    <span class="water-logo" aria-hidden="true">
+      <span class="logo-wave wave-one"></span>
+      <span class="logo-wave wave-two"></span>
+      <span class="logo-wave wave-three"></span>
+    </span>
+    <span class="brand-text"><strong>PAANI ALERT</strong><small>KARACHI • PAKISTAN</small></span>
+  </a>
+  <p>Building awareness. Saving water. Supporting Karachi.</p>
+  <small>© 2026 PAANI ALERT · Educational project demonstration</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
